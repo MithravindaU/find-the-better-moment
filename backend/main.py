@@ -1,3 +1,4 @@
+import os
 import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -20,12 +21,18 @@ from services.weather_service import get_weather
 
 app = FastAPI(title="Find the Better Moment API")
 
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -78,8 +85,6 @@ def test_weather():
 
 @app.post("/test-route")
 def test_route():
-    from datetime import timedelta
-
     origin = "Vimal Jyothi Engineering College, Chemperi"
     destination = "Taliparamba"
     timestamp = int(datetime.now().timestamp()) + 3600
