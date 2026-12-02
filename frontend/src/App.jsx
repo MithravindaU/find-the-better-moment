@@ -353,8 +353,8 @@ function App() {
               {/* CONFIDENCE */}
               <div className="confidence">
                 <div className="confidence-heading">
-                  <span>how distinct was the top score?</span>
-                  <strong>{result.confidence}%</strong>
+                  <span>score separation index</span>
+                  <strong>{result.confidence}/100</strong>
                 </div>
 
                 <div className="confidence-track">
@@ -366,9 +366,9 @@ function App() {
                 </div>
 
                 <p>
-                  A score-gap indicator comparing the top two
-                  windows. It is not a probability or a calibrated
-                  measure of prediction confidence.
+                  A heuristic scale based on the gap between the
+                  top two scores. It is not a probability or a
+                  calibrated confidence measure.
                 </p>
               </div>
             </div>
