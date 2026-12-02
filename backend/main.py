@@ -51,8 +51,8 @@ def duration_to_minutes(duration_text):
     if not duration_text:
         return None
 
-    hours = re.search(r"(\\d+)\\s*hr", duration_text)
-    minutes = re.search(r"(\\d+)\\s*min", duration_text)
+    hours = re.search(r"(\d+)\s*hr", duration_text)
+    minutes = re.search(r"(\d+)\s*min", duration_text)
 
     total = (int(hours.group(1)) * 60 if hours else 0)
     total += int(minutes.group(1)) if minutes else 0
