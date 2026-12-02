@@ -58,11 +58,12 @@ The documented scoring formula is:
 
 **Better Moment Score = 0.5 × Weather Score + 0.5 × Route Score**
 
-- The weather score starts at 100 and is adjusted for factors including rain probability and wind speed.
-- The route score is derived from estimated travel duration.
-- The highest combined score determines the recommended window.
+- The weather score starts at 100 and is reduced using precipitation-probability and wind-speed thresholds.
+- The route score decreases as estimated travel duration increases.
+- The combined score is an equal-weight average of the two component scores.
+- The displayed choice indicator compares the top two scores using fixed score-gap bands.
 
-The weights are heuristic choices, not learned model parameters. The scores represent relative rankings within the prototype, not guaranteed travel quality or statistically validated probabilities.
+The weights and thresholds are heuristic choices, not learned model parameters. The displayed choice indicator is not a probability or calibrated confidence estimate. Scores represent relative rankings within this prototype, not guaranteed travel quality.
 
 ## 🛠️ Technology Stack
 
@@ -111,6 +112,8 @@ Create `backend/.env` and add:
 
 ```env
 SERPAPI_KEY=your_serpapi_key_here
+# Optional: comma-separated frontend origins for deployment
+CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
 Start the API:
@@ -162,7 +165,6 @@ The main endpoint returns a recommended time window, its score, route and weathe
 ```text
 find-the-better-moment/
 ├── backend/
-│   ├── api/
 │   ├── engine/
 │   ├── services/
 │   └── main.py
@@ -177,6 +179,8 @@ find-the-better-moment/
 ## ⚠️ Current Limitations
 
 - Scoring is rule-based, not machine-learned.
+- Weather is currently sampled from fixed Chemperi-area coordinates, rather than geocoded from the destination. It may not represent the destination's local conditions.
+- The prototype evaluates future time windows on the current day only. Past windows are skipped, and overnight ranges are not supported.
 - Recommendation quality depends on the availability and freshness of external API data.
 - The ranking weights and thresholds have not been established as optimal.
 - A score or ranking separation does not guarantee a better real-world experience.
@@ -198,6 +202,7 @@ These are proposed improvements, not claims about current functionality.
 - Never commit real credentials or `.env` files.
 - Use an `.env.example` file containing placeholder values.
 - Configure production secrets through the deployment platform.
+- Set `CORS_ORIGINS` to the exact frontend origin(s) when deploying the API.
 
 ## 👩‍💻 Author
 
