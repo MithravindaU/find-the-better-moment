@@ -124,6 +124,12 @@ python -m uvicorn main:app --reload
 
 API documentation: `http://127.0.0.1:8000/docs`
 
+Run the backend unit tests from the `backend` directory:
+
+```bash
+python -m unittest discover -s tests
+```
+
 ### 3. Start the frontend
 
 Open a second terminal:
@@ -136,7 +142,7 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-If your local configuration uses a different backend URL, configure the frontend accordingly.
+To point the frontend at a local or alternate backend, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_URL` to the backend base URL. Restart the Vite server after changing environment variables.
 
 ## 🔌 API Endpoints
 
