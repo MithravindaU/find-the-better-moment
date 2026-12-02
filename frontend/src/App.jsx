@@ -42,10 +42,17 @@ function App() {
         }
       );
 
-      const data = await response.json();
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("The server returned an unreadable response.");
+      }
 
-      if (!response.ok || data.error) {
-        throw new Error(data.error || "Something went wrong.");
+      if (!response.ok || data.error || data.detail) {
+        throw new Error(
+          data.error || data.detail || "Something went wrong."
+        );
       }
 
       setResult(data);
@@ -346,7 +353,7 @@ function App() {
               {/* CONFIDENCE */}
               <div className="confidence">
                 <div className="confidence-heading">
-                  <span>how clear was the choice?</span>
+                  <span>how far ahead was this window?</span>
                   <strong>{result.confidence}%</strong>
                 </div>
 
@@ -359,8 +366,9 @@ function App() {
                 </div>
 
                 <p>
-                  Based on how clearly this window stood apart
-                  from the others we considered.
+                  A score-gap indicator comparing the top two
+                  windows. It is not a probability or a calibrated
+                  measure of prediction confidence.
                 </p>
               </div>
             </div>
