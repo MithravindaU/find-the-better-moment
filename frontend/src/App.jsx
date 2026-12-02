@@ -68,7 +68,7 @@ function App() {
     } catch (err) {
       console.error(err);
       setError(
-        "We couldn't find your moment. Make sure the backend is running and try again."
+        err.message || "We couldn't find your moment. Please try again."
       );
     } finally {
       setLoading(false);
@@ -353,7 +353,7 @@ function App() {
               {/* CONFIDENCE */}
               <div className="confidence">
                 <div className="confidence-heading">
-                  <span>how far ahead was this window?</span>
+                  <span>how distinct was the top score?</span>
                   <strong>{result.confidence}%</strong>
                 </div>
 
