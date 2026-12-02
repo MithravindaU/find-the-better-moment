@@ -1,6 +1,11 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://find-the-better-moment.onrender.com"
+).replace(/\/$/, "");
+
 function App() {
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
@@ -27,7 +32,7 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch('https://find-the-better-moment.onrender.com/find-better-moment',
+      const response = await fetch(`${API_BASE_URL}/find-better-moment`,
         {
           method: "POST",
           headers: {
